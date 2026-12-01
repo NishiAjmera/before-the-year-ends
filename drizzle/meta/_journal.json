@@ -8,6 +8,13 @@
       "when": 1796100044708,
       "tag": "0000_careful_komodo",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796102532318,
+      "tag": "0001_futuristic_mathemanic",
+      "breakpoints": true
     }
   ]
 }

@@ -1,30 +1,23 @@
 # Before the Year Ends
 
-A December writing journal for Nishi Ajmera, with public reading and a protected author writing room.
+A public December writing journal with a private author writing room, calendar locks, and a tree that grows a leaf for each published article.
 
-## Features
+## Portable content
 
-- Public published entries and shareable article links
-- ChatGPT author sign-in, drafts, previews, publishing, and unpublishing
-- December calendar with future dates locked, following Asia/Kolkata time
-- An illustrated tree that adds one leaf per published article, up to 31
-- Cloudflare D1 persistence with Drizzle migrations
-
-## Stack and source
-
-React, TypeScript, Vinext, Cloudflare Workers, and D1. Start with `app/journal.tsx`, `app/journey-tree.tsx`, `app/journal-date.ts`, `app/api/`, and `db/schema.ts`.
+- [Public JSON feed](https://before-the-year-ends.nishiajmera21.chatgpt.site/api/content)
+- [Connect GitHub and use the articles on your own website](docs/content.md)
+- `content/posts.json` and `content/posts/<id>.md` become the published content source after connecting GitHub in the writing room.
+- Drafts remain private in D1. The repository contains no tokens or drafts.
 
 ## Development
 
-Requires Node.js 22.13 or later. Run `npm ci` and `npm run dev`. See the starter documentation below for local D1 migrations and builds.
+Node.js 22.13 or later. Run `npm ci`, `npm run dev`, `npm test`, and `npm run build`.
 
-The author allowlist uses the runtime `AUTHOR_EMAIL` setting. Set it in your hosting environment; never commit its value. ChatGPT sign-in relies on Sites-provided trusted identity headers and authentication routes. Hosting elsewhere requires replacing that integration with verified authentication before enabling writes.
+The runtime requires `AUTHOR_EMAIL` and `CONTENT_ENCRYPTION_KEY` (32 random bytes, base64 encoded; keep it secret and stable). These are configured in Sites, not Git. GitHub publishing uses a repository-only, fine-grained token entered in the protected author connection form. The server encrypts it before storing it. Authentication on the current host relies on Sites-provided identity headers; use your own verified authentication if moving the full application.
 
-## Hosting
+The initial `content/posts.json` is empty until articles are published through the GitHub connection. Before that connection, the live journal and portable feed continue using D1. GitHub source commits do not trigger Sites redeployments.
 
-Live site: https://before-the-year-ends.nishiajmera21.chatgpt.site/
-
-This repository contains application source and database schema migrations. Published content and drafts remain in the live D1 database; they are not stored in Git. Secrets and runtime data are excluded. Copying source here does not configure automatic deployment from GitHub. The existing Sites publication continues to run independently.
+See the maintained starter notes below for local database setup and runtime details.
 
 ---
 

@@ -4,3 +4,6 @@ export const posts = sqliteTable('posts', {
  date: text('date').notNull(), status: text('status').notNull().default('draft'),
  createdAt: text('created_at').notNull(), updatedAt: text('updated_at').notNull(),
 });
+export const settings = sqliteTable('settings', {
+ key: text('key').primaryKey(), value: text('value').notNull(),
+});

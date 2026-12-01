@@ -1,8 +1,6 @@
-import { getDb } from '../../../db';
-import { posts } from '../../../db/schema';
-import { eq, desc } from 'drizzle-orm';
-export const dynamic = 'force-dynamic';
-export async function GET() {
- const rows = await getDb().select().from(posts).where(eq(posts.status,'published')).orderBy(desc(posts.date),desc(posts.createdAt));
- return Response.json(rows,{headers:{'Cache-Control':'no-store'}});
+import {published} from '../../../lib/content-store';
+export const dynamic='force-dynamic';
+export async function GET(){
+ try{return Response.json(await published(),{headers:{'Cache-Control':'no-store'}});}
+ catch{return Response.json({error:'Published content is temporarily unavailable.'},{status:503,headers:{'Cache-Control':'no-store'}});}
 }
